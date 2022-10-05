@@ -28,8 +28,8 @@ def main():
         '--min-seconds', type=float, required=True,
         help='minimum duration to consider in seconds')
     parser.add_argument(
-        '--timestamp-re', type=str, required=True,
-        help='timestamp regular expression, parseable time should be in first capture group')
+        '--timestamp-re', type=str, default="iso",
+        help='timestamp regular expression, parseable time should be in first capture group, or the special value "iso"')
     parser.add_argument(
         'files', nargs='*',
         help='files to read instead of stdin')
@@ -41,6 +41,10 @@ def main():
 
     if args.verbose:
         logging.getLogger().setLevel(logging.DEBUG)
+
+    timestamp_re = args.timestamp_re
+    if timestamp_re == "iso":
+        timestamp_re = report.TIMESTAMP_RE_ISO
 
     sys.stdout.write(report.report(
         lines=fileinput.input(files=args.files),
