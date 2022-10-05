@@ -2,8 +2,9 @@ from datetime import timedelta
 import dateutil.parser
 import re
 
+TIMESTAMP_RE_TIME_ONLY=r'^(\d+:\d+:\d+)\s'
 
-def report(lines, minseconds=1, timestamp_re=r'^(\d+:\d+:\d+)\s'):
+def report(lines, minseconds, timestamp_re):
     lasttime = None
     lastline = None
     mindelta = timedelta(seconds=minseconds)

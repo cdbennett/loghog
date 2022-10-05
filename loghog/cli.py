@@ -25,6 +25,12 @@ def main():
         '--verbose', '-v', action='store_true',
         help='verbose output')
     parser.add_argument(
+        '--min-seconds', type=float, required=True,
+        help='minimum duration to consider in seconds')
+    parser.add_argument(
+        '--timestamp-re', type=str, required=True,
+        help='timestamp regular expression, parseable time should be in first capture group')
+    parser.add_argument(
         'files', nargs='*',
         help='files to read instead of stdin')
 
@@ -36,7 +42,10 @@ def main():
     if args.verbose:
         logging.getLogger().setLevel(logging.DEBUG)
 
-    sys.stdout.write(report.report(fileinput.input(files=args.files)))
+    sys.stdout.write(report.report(
+        lines=fileinput.input(files=args.files),
+        minseconds=args.min_seconds,
+        timestamp_re=args.timestamp_re))
 
 
 if __name__ == '__main__':

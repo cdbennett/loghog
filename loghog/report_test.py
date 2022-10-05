@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from .report import report
+from .report import report, TIMESTAMP_RE_TIME_ONLY
 
 
 def test_1():
@@ -12,7 +12,7 @@ def test_1():
 15:55:46  > build
 15:56:58  > archive
 15:57:00  > Finished: SUCCESS
-'''.splitlines()) == '''\
+'''.splitlines(), minseconds=1, timestamp_re=TIMESTAMP_RE_TIME_ONLY) == '''\
    72 15:55:46  > build
    29 15:55:17  > git fetch --tags
     2 15:56:58  > archive
@@ -29,7 +29,7 @@ not a log event: no timestamp here
 12/23 KB downloaded, not a log event
 15:56:58  > archive
 15:57:00  > Finished: SUCCESS
-'''.splitlines(), minseconds=3) == '''\
+'''.splitlines(), minseconds=3, timestamp_re=TIMESTAMP_RE_TIME_ONLY) == '''\
    72 15:55:46  > build
    29 15:55:17  > git fetch --tags
 '''

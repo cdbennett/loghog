@@ -18,4 +18,4 @@ Prepare for development:
 
 ### Executing the program
 
-    $ build/env/bin/loghog filename.log
+    $ loghog --min-seconds 1.5 --timestamp-re '^(\d{4}-\d{2}-\d{2} \d*:\d*:\d*\.\d+)' filename.log
