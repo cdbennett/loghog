@@ -4,10 +4,10 @@ from setuptools import setup
 
 setup(
     name='loghog',
-    version='0.1',
+    version='1.0.0',
     description='Log file analysis tool finding long events',
     author='Colin Bennett',
-    author_email='colin.bennett@enel.com',
+    author_email='colin@gibibit.com',
     license='MIT',
     packages=['loghog'],
     entry_points = {
