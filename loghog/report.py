@@ -10,7 +10,9 @@ def report(lines, minseconds, timestamp_re):
     lasttime = None
     lastline = None
     mindelta = timedelta(seconds=minseconds)
+    logging.debug("loghog report")
     logging.debug("mindelta: %s", mindelta)
+    logging.debug("timestamp_re: %s", timestamp_re)
     timestamp_pattern = re.compile(timestamp_re)
     reportlines = []
     for line in lines:

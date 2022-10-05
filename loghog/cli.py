@@ -49,7 +49,7 @@ def main():
     sys.stdout.write(report.report(
         lines=fileinput.input(files=args.files),
         minseconds=args.min_seconds,
-        timestamp_re=args.timestamp_re))
+        timestamp_re=timestamp_re))
 
 
 if __name__ == '__main__':
