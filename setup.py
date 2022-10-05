@@ -4,7 +4,7 @@ from setuptools import setup
 
 setup(
     name='loghog',
-    version='1.1.0',
+    version='1.1.1',
     description='Log file analysis tool finding long events',
     author='Colin Bennett',
     author_email='colin@gibibit.com',
