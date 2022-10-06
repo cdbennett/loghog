@@ -10,7 +10,7 @@ def read_requirements(filename):
 
 setup(
     name="loghog",
-    version="1.1.1",
+    version="1.2.0",
     description="Log file analysis tool finding long events",
     author="Colin Bennett",
     author_email="colin@gibibit.com",
