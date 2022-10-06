@@ -1,0 +1,40 @@
+[build-system]
+requires = ["wheel", "setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+include = '''
+(
+    ^/loghog/.*[.]py$
+  | ^/setup[.]py$
+  | ^/conftest[.]py$
+)
+'''
+force_exclude = '''
+(
+    __pycache__
+)
+'''
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+log_level = 5
+#testpaths = [
+#    "tests",
+#]
+
+[tool.mypy]
+python_version = "3.5"
+warn_return_any = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = [
+#    "attr",
+#    "attrs",
+#    "dateutil",
+    "dateutil.parser",
+    "setuptools",
+]
+ignore_missing_imports = true
